@@ -9,10 +9,14 @@ def load_classifier(model_path: str = "./model_output/final_model"):
     """Carga el modelo entrenado como pipeline de clasificación."""
     print(f"Cargando modelo desde {model_path}...")
     
+    # Cargar modelo y tokenizer explícitamente
+    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
+    model = AutoModelForSequenceClassification.from_pretrained(model_path, local_files_only=True)
+    
     classifier = pipeline(
         "text-classification",
-        model=model_path,
-        tokenizer=model_path,
+        model=model,
+        tokenizer=tokenizer,
         device=0 if torch.cuda.is_available() else -1
     )
     
